@@ -1,0 +1,224 @@
+/* Базовые стили страницы */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+header {
+  padding: 24px 16px;
+  text-align: center;
+  background: #020617;
+  border-bottom: 1px solid #1f2937;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0;
+  color: #9ca3af;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* Сетка карточек видео */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  background: #020617;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #1f2937;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  border-color: #4b5563;
+}
+
+/* Обёртка, чтобы видео было адаптивным 16:9 */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  background: #020617;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+.video-content {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.video-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  align-items: center;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  font-size: 0.75rem;
+}
+
+.badge--youtube {
+  border-color: #ef4444;
+}
+
+.badge--local {
+  border-color: #22c55e;
+}
+
+.video-description {
+  font-size: 0.9rem;
+  color: #d1d5db;
+  line-height: 1.4;
+}
+
+/* Фильтры наверху */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filters-left,
+.filters-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-chip {
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  background: transparent;
+  color: #e5e7eb;
+}
+
+.filter-chip.active {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.search-input {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 0.8rem;
+  min-width: 200px;
+}
+
+.search-input::placeholder {
+  color: #6b7280;
+}
+
+.video-link-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Полупрозрачная кнопка Play поверх превью */
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: rgba(0, 0, 0, 0.35);
+  color: #f9fafb;
+  pointer-events: none;
+}
+
+.category-section {
+  margin-top: 32px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* Адаптив для телефона */
+@media (max-width: 640px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters-right {
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
